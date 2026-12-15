@@ -28,18 +28,26 @@ const navigation = [
       class="brand-lockup"
       aria-label={`${headerName} トップ`}
     >
-      <svg
-        viewBox="0 0 48 48"
-        class="brand-mark"
-        fill="none"
-        stroke="currentColor"
-        stroke-width="1.5"
-        aria-hidden="true"
-      >
-        <path
-          d="M24 36C9 10 9 2 12 6s26 35 27 25C42 9 28 5 24 25S8 48 7 31C5 17 20 10 24 25S40 48 41 31C43 17 28 10 24 36Z"
+      {orderBrand ? (
+        <svg
+          viewBox="0 0 48 48"
+          class="brand-mark"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.5"
+          aria-hidden="true"
+        >
+          <path d="M24 36C9 10 9 2 12 6s26 35 27 25C42 9 28 5 24 25S8 48 7 31C5 17 20 10 24 25S40 48 41 31C43 17 28 10 24 36Z" />
+        </svg>
+      ) : (
+        <img
+          class="brand-mark"
+          src={link('/images/resale-brand-mark.png')}
+          width="347"
+          height="290"
+          alt=""
         />
-      </svg>
+      )}
       <span
         ><span class="brand-kicker"
           >{orderBrand ? 'お取り寄せの' : '買取の'}</span

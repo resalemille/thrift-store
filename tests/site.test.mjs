@@ -363,3 +363,22 @@ test('店舗予約の表記と紹介文を表示し、既存の相談導線を�
     );
   }
 });
+
+test('買取ヘッダーのロゴを提供画像に差し替え、お取り寄せには従来のマークを残す', () => {
+  for (const path of ['index.html', 'brands/index.html']) {
+    assert.match(
+      page(path),
+      /<img class="brand-mark" src="\/images\/resale-brand-mark\.png" width="347" height="290" alt="">/,
+    );
+  }
+  assert.match(page('order/index.html'), /<svg[^>]+class="brand-mark"/);
+  assert.doesNotMatch(page('order/index.html'), /resale-brand-mark\.png/);
+  assert.deepEqual(
+    readFileSync(
+      new URL('../dist/images/resale-brand-mark.png', import.meta.url),
+    ),
+    readFileSync(
+      new URL('../public/images/resale-brand-mark.png', import.meta.url),
+    ),
+  );
+});
