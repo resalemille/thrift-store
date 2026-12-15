@@ -1,0 +1,120 @@
+---
+import BrandIcon from '../../../components/BrandIcon.astro';
+import ContentContainer from '../../../components/ContentContainer.astro';
+import { vintageWatches } from '../../../data/brands';
+import { site } from '../../../data/site';
+import Layout from '../../../layouts/Layout.astro';
+import { link } from '../../../lib/paths';
+---
+
+<Layout title="ヴィンテージ時計の買取" description={vintageWatches.description}>
+  <section class="border-b border-amber-900/50 bg-ink-950 text-white">
+    <div
+      class="mx-auto grid max-w-7xl items-center gap-6 px-5 py-10 sm:grid-cols-[1fr_0.55fr] lg:px-8 lg:py-16"
+    >
+      <div>
+        <p class="text-xs font-bold tracking-[0.18em] text-amber-200">
+          VINTAGE WATCHES
+        </p>
+        <h1
+          class="font-serif mt-4 text-3xl leading-tight font-bold tracking-tight sm:text-4xl lg:text-5xl"
+        >
+          ヴィンテージ時計の買取
+        </h1>
+        <p class="mt-4 max-w-xl leading-8 text-stone-200">
+          {vintageWatches.description}
+        </p>
+        <div class="mt-6 flex flex-wrap gap-3">
+          <a
+            href={link('/stores/')}
+            class="inline-flex min-h-11 items-center border border-amber-200 bg-amber-200 px-4 py-2 text-sm font-bold text-ink-950 hover:bg-amber-100 focus-visible:outline-2 focus-visible:outline-offset-4"
+          >
+            店舗での査定を相談する
+          </a>
+          <a
+            href={`tel:${site.tel.replaceAll('-', '')}`}
+            class="inline-flex min-h-11 items-center border border-amber-200 px-4 py-2 text-sm font-bold text-amber-100 hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-4"
+          >
+            電話で相談する
+          </a>
+        </div>
+      </div>
+      <img
+        src={link('/images/consignment/watch-cutout.png')}
+        alt=""
+        width="1065"
+        height="1477"
+        class="mx-auto h-44 w-auto object-contain sm:h-64 lg:h-72"
+      >
+    </div>
+  </section>
+  <ContentContainer as="div">
+    <section aria-labelledby="vintage-brands">
+      <h2
+        id="vintage-brands"
+        class="font-serif text-2xl font-bold text-ink-950"
+      >
+        主な買取強化ブランド
+      </h2>
+      <ul class="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+        {vintageWatches.featured.map((brand) => (
+          <li class="flex items-center gap-3 border border-stone-300 bg-white p-4 font-bold text-ink-950">
+            <BrandIcon name="watch" class="size-6 shrink-0 text-ink-700" />
+            {brand}
+          </li>
+        ))}
+      </ul>
+      <p class="mt-4 leading-7 text-stone-700">
+        上記以外のブランドや、型番がわからない時計もご相談ください。
+      </p>
+    </section>
+    <section
+      aria-labelledby="valuation"
+      class="mt-10 border-t border-stone-300 pt-7"
+    >
+      <h2 id="valuation" class="font-serif text-2xl font-bold text-ink-950">
+        査定の際に確認すること
+      </h2>
+      <dl class="mt-4 grid gap-4 md:grid-cols-3">
+        <div>
+          <dt class="font-bold">モデル・年代</dt>
+          <dd class="mt-1 text-sm leading-7 text-stone-700">
+            文字盤や裏蓋の表記は、モデルや製造時期を確認する手がかりになります。
+          </dd>
+        </div>
+        <div>
+          <dt class="font-bold">動作・状態</dt>
+          <dd class="mt-1 text-sm leading-7 text-stone-700">
+            動かない場合も、そのままの状態でご相談ください。
+          </dd>
+        </div>
+        <div>
+          <dt class="font-bold">付属品・修理履歴</dt>
+          <dd class="mt-1 text-sm leading-7 text-stone-700">
+            箱や保証書、修理明細がお手元にあれば、時計と一緒にお持ちください。
+          </dd>
+        </div>
+      </dl>
+    </section>
+    <section
+      aria-labelledby="vintage-results"
+      class="mt-10 border-t border-stone-300 pt-7"
+    >
+      <h2
+        id="vintage-results"
+        class="font-serif text-2xl font-bold text-ink-950"
+      >
+        ヴィンテージ時計の買取実績
+      </h2>
+      <p class="mt-4 leading-7 text-stone-700">
+        掲載できる実績は準備中です。査定額はモデルや状態、査定時の相場によって異なります。
+      </p>
+    </section>
+    <a
+      href={link('/brands/')}
+      class="mt-8 inline-flex min-h-11 items-center font-bold text-ink-950 underline underline-offset-4"
+    >
+      買取強化ブランド一覧へ戻る
+    </a>
+  </ContentContainer>
+</Layout>
