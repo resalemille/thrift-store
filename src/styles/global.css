@@ -98,6 +98,7 @@ h2,
 .brand-mark {
   width: 45px;
   height: 48px;
+  object-fit: contain;
   color: #e2d5b5;
 }
 .brand-lockup strong {
